@@ -26,7 +26,7 @@ A lightweight and user-friendly Chrome extension for smart currency conversion. 
 
 **📸 Screenshots:**
 -------------------
-<img width="300" height="428" alt="2026-11-30 10 19 56" src="https://github.com/user-attachments/assets/aa29aad5-0b9b-4609-a78b-8d93184b808f" />
+<img width="496" height="546" alt="image" src="https://github.com/user-attachments/assets/f8797d6a-2f84-48c8-9ae3-9528ff2e2623" />
 
 
 **🛠️ Technologies Used:**
