@@ -23,7 +23,8 @@ A lightweight and user-friendly Chrome extension for smart currency conversion. 
 
 **📸 Screenshots:**
 -------------------
-![2025-08-25 13 02 00](https://github.com/user-attachments/assets/9db6a6c0-3ebf-4d75-b35c-7a2dcd63b718)
+<img width="300" height="428" alt="2026-11-30 10 19 56" src="https://github.com/user-attachments/assets/aa29aad5-0b9b-4609-a78b-8d93184b808f" />
+
 
 
 **🛠️ Technologies Used:**
