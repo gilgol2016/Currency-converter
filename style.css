@@ -40,7 +40,7 @@ h2 {
 .resultTxt,
 #selectBaseCurrency,
 .resultSelectBox {
-  width: 90px;
+  width: 75px;
   padding: 4px;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -52,19 +52,45 @@ h2 {
   background-color: #eee;
 }
 
+.commissionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.leftSide,
+.rightSide {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rightSide {
+  justify-content: flex-end;
+}
+
+
+.commissionRow label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+
 label {
-  font-size: 0.85em;
+  font-size: 1em;
   color: #555;
 }
 
-#checkboxCommission {
-  margin-right: 6px;
+.flagImage {
+  width: 20px;
+  height: 16px;
 }
 
-.flagImage {
-  width: 24px;
+.replaceImage {
+  width: 16px;
   height: 16px;
-  margin-left: 8px;
+  cursor: pointer
 }
 
 .imageDivContainer {

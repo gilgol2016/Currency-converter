@@ -12,31 +12,39 @@
                 <label>Currency amount: </label>
                 <input type="number" id="amount" class="amountNumber" min="0" value="">
             </div>
-            <div class="margin">
-                <input type="checkbox" id="checkboxCommission">
-                <span id="commission_enabled">
-                    <label title="Added commission, in some countries, by credit card company when converting currencies">Commission (%):</label>
-                    <input type="number" id="commissionAmount" class="percent " min="0" max="5" value="0.0" step="0.1" disabled="disabled">
-                </span>
+            <div class="margin commissionRow">
+                <div class="leftSide">
+                    <input type="checkbox" id="commissionCheckbox" />
+                    <label for="commissionCheckbox" title="credit card commission or other commisions">Commission (%): </label>
+                </div>
+                <div class="rightSide">
+                    <input type="number" id="commissionAmount" class="percent" min="0" max="5" value="0.0" step="0.1" disabled="disabled"/>
+                </div>
             </div>
+
+
             <div id="base_currency" class="margin">
                 <div class="baseCurrencyDiv"><label title="The currency to convert from">Base currency: </label></div>
                 <img class="flagImage" id="flagImage"/>
-                <select id="selectBaseCurrency"></select>
+                <!-- <select id="selectBaseCurrency"></select> -->
+                <select id="selectBaseCurrency" class="resultSelectBox" aria-label="Select base currency"></select>
             </div>
         </div>
         <hr/>
         <div class="margin">
+            <div class="imageDivContainer"><img src="images/arrowUpDown.png" class="replaceImage" id="replaceImage1" title="swap with base currency"/></div>
             <div class="imageDivContainer"><img class="flagImage" id="flagImage1"/></div>
             <select id="selectCurrency1" class="resultSelectBox"></select>
             <input type="text" id="currencyConverted1" class="resultTxt " readonly>
         </div>
         <div class="margin">
+            <div class="imageDivContainer"><img src="images/arrowUpDown.png" class="replaceImage" id="replaceImage2" title="swap with base currency"/></div>
             <div class="imageDivContainer"><img class="flagImage" id="flagImage2"/></div>
             <select id="selectCurrency2" class="resultSelectBox"></select>
             <input type="text" id="currencyConverted2" class="resultTxt " readonly>
         </div>
         <div class="margin">
+            <div class="imageDivContainer"><img src="images/arrowUpDown.png" class="replaceImage" id="replaceImage3" title="swap with base currency"/></div>
             <div class="imageDivContainer"><img class="flagImage" id="flagImage3"/></div>
             <select id="selectCurrency3" class="resultSelectBox"></select>
             <input type="text" id="currencyConverted3" class="resultTxt " readonly>
@@ -45,6 +53,5 @@
             <input type="button" id="resetButton" value="Reset" title="Reset all data">
         </div>
     </body>
-    <script src="jquery-3.3.1.min.js"></script>
     <script type="module" src="popup.js"></script>
 </html>

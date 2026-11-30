@@ -1,13 +1,14 @@
 {
   "name": "Currency converter +",
-  "description": "Convert to several currencies",
-  "version": "2.01",
+  "description": "Smart converter for currencies",
+  "version": "2.06",
   "manifest_version": 3,
   "permissions": [
     "storage"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "https://api.frankfurter.app/*",
+    "https://open.er-api.com/*"
   ],
   "action": {
     "default_icon": {
@@ -22,15 +23,5 @@
     "48": "images/currency_logo.png",
     "64": "images/currency_logo.png",
     "128": "images/currency_logo.png"
-  },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["jquery-3.3.1.min.js"],
-      "run_at": "document_end"
-    }
-  ]
+  }
 }
