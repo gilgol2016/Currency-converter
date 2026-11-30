@@ -1,57 +1,157 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-            <link rel="stylesheet" type="text/css" href="/style.css" />
-      <title>Currency Popup</title>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" type="text/css" href="/style.css" />
+        <title>Currency converter +</title>
     </head>
-    <body class="border">
-        <div id="updatedInfo">Currency updated</div>
-        <h2>Currency converter + </h2>
-        <div id="container">
-            <div id="input_currency">
-                <label>Currency amount: </label>
-                <input type="number" id="amount" class="amountNumber" min="0" value="">
+    <body>
+        <header class="appHeader">
+            <div class="brand">
+                <img src="images/currency_logo_32.png" class="brandLogo" alt="" />
+                <h1>Currency converter +</h1>
             </div>
-            <div class="margin commissionRow">
-                <div class="leftSide">
-                    <input type="checkbox" id="commissionCheckbox" />
-                    <label for="commissionCheckbox" title="credit card commission or other commisions">Commission (%): </label>
-                </div>
-                <div class="rightSide">
-                    <input type="number" id="commissionAmount" class="percent" min="0" max="5" value="0.0" step="0.1" disabled="disabled"/>
-                </div>
+            <div class="headerActions">
+                <button type="button" id="themeToggleButton" class="iconButton" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
+                    <svg viewBox="0 0 24 24" class="iconSvg" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button type="button" id="refreshButton" class="iconButton" title="Refresh exchange rates" aria-label="Refresh exchange rates">
+                    <svg viewBox="0 0 24 24" class="iconSvg" aria-hidden="true">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button type="button" id="resetButton" class="iconButton" title="Reset selections and inputs" aria-label="Reset selections and inputs">
+                    <svg viewBox="0 0 24 24" class="iconSvg" aria-hidden="true">
+                        <path d="M3 6h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M8 6V4h8v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M19 6l-1 14H6L5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
             </div>
+        </header>
 
+        <main class="mainContent">
+            <section class="card baseCard" aria-label="Base currency">
+                <div class="currencyRowMain">
+                    <div class="currencyIdentity">
+                        <div class="flagSlot">
+                            <img class="flagImage" id="flagImage" alt="" />
+                            <span class="flagBadge is-hidden" id="flagBadge" aria-hidden="true"></span>
+                        </div>
+                        <div class="selectGroup">
+                            <button
+                                type="button"
+                                id="selectBaseCurrency"
+                                class="currencyTrigger"
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                aria-label="Select base currency"
+                            >
+                                <span class="currencyTriggerCode">USD</span>
+                                <svg viewBox="0 0 20 20" class="chevronSvg" aria-hidden="true">
+                                    <path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <span id="baseCurrencyName" class="currencySubtext">Base currency</span>
+                        </div>
+                    </div>
+                    <div class="amountInputGroup">
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            id="amount"
+                            class="amountInput"
+                            aria-label="Currency amount or math expression"
+                            placeholder="0 or 10+5"
+                        />
+                        <button type="button" class="copyButton" data-copy-target="amount" title="Copy amount" aria-label="Copy base amount">
+                            <svg viewBox="0 0 24 24" class="iconSvgSmall" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="selectionHint" class="selectionHint is-hidden"></div>
+            </section>
 
-            <div id="base_currency" class="margin">
-                <div class="baseCurrencyDiv"><label title="The currency to convert from">Base currency: </label></div>
-                <img class="flagImage" id="flagImage"/>
-                <!-- <select id="selectBaseCurrency"></select> -->
-                <select id="selectBaseCurrency" class="resultSelectBox" aria-label="Select base currency"></select>
+            <section class="card commissionCard" aria-label="Commission settings">
+                <div class="commissionTop">
+                    <label for="commissionCheckbox" class="commissionToggle" title="Credit card commission or other fees">
+                        <input type="checkbox" id="commissionCheckbox" />
+                        <span>Commission / Fee</span>
+                    </label>
+                    <div class="commissionInputWrap">
+                        <input
+                            type="number"
+                            id="commissionAmount"
+                            class="percentInput"
+                            min="0"
+                            max="50"
+                            value="0"
+                            step="0.1"
+                            aria-label="Commission percentage"
+                            disabled
+                        />
+                        <span class="percentUnit">%</span>
+                    </div>
+                </div>
+                <div class="commissionControls">
+                    <input
+                        type="range"
+                        id="commissionSlider"
+                        class="commissionSlider"
+                        min="0"
+                        max="10"
+                        step="0.25"
+                        value="0"
+                        aria-label="Commission percentage slider"
+                    />
+                    <div class="commissionPresets" role="group" aria-label="Commission presets">
+                        <button type="button" class="presetChip" data-preset="1">1%</button>
+                        <button type="button" class="presetChip" data-preset="2">2%</button>
+                        <button type="button" class="presetChip" data-preset="2.5">2.5%</button>
+                        <button type="button" class="presetChip" data-preset="3">3%</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="targetsList" class="targetsList" aria-label="Converted currencies"></section>
+
+            <button type="button" id="addCurrencyButton" class="addCurrencyButton">
+                <svg viewBox="0 0 24 24" class="iconSvgSmall" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>Add currency</span>
+            </button>
+        </main>
+
+        <footer class="appFooter">
+            <div id="updatedInfo" class="statusText" role="status" aria-live="polite">Loading currency rates...</div>
+            <span class="shortcutHint" title="Keyboard shortcut to open popup">Alt+Shift+C</span>
+        </footer>
+
+        <div id="currencyDropdown" class="currencyDropdown is-hidden" role="dialog" aria-label="Choose currency">
+            <div class="dropdownSearchWrap">
+                <svg viewBox="0 0 24 24" class="dropdownSearchIcon" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <input
+                    type="text"
+                    id="currencySearchInput"
+                    class="dropdownSearchInput"
+                    placeholder="Search currency code or name..."
+                    autocomplete="off"
+                    aria-label="Search currency"
+                />
             </div>
+            <div id="currencyDropdownList" class="dropdownList" role="listbox"></div>
         </div>
-        <hr/>
-        <div class="margin">
-            <div class="imageDivContainer"><img src="images/arrowUpDown.png" class="replaceImage" id="replaceImage1" title="swap with base currency"/></div>
-            <div class="imageDivContainer"><img class="flagImage" id="flagImage1"/></div>
-            <select id="selectCurrency1" class="resultSelectBox"></select>
-            <input type="text" id="currencyConverted1" class="resultTxt " readonly>
-        </div>
-        <div class="margin">
-            <div class="imageDivContainer"><img src="images/arrowUpDown.png" class="replaceImage" id="replaceImage2" title="swap with base currency"/></div>
-            <div class="imageDivContainer"><img class="flagImage" id="flagImage2"/></div>
-            <select id="selectCurrency2" class="resultSelectBox"></select>
-            <input type="text" id="currencyConverted2" class="resultTxt " readonly>
-        </div>
-        <div class="margin">
-            <div class="imageDivContainer"><img src="images/arrowUpDown.png" class="replaceImage" id="replaceImage3" title="swap with base currency"/></div>
-            <div class="imageDivContainer"><img class="flagImage" id="flagImage3"/></div>
-            <select id="selectCurrency3" class="resultSelectBox"></select>
-            <input type="text" id="currencyConverted3" class="resultTxt " readonly>
-        </div>
-        <div id="resetDiv">
-            <input type="button" id="resetButton" value="Reset" title="Reset all data">
-        </div>
+
+        <script type="module" src="popup.js"></script>
     </body>
-    <script type="module" src="popup.js"></script>
 </html>
