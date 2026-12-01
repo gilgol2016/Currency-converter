@@ -481,7 +481,8 @@ function updateTargetRowMeta(index) {
 
     if (pastBase && pastTarget) {
       const pastCross = pastTarget / pastBase;
-      const pctChange = ((rawUnit - pastCross) / pastCross) * 100;
+      // Measure the target currency's value change against the base currency (1 target in base)
+      const pctChange = ((pastCross / rawUnit) - 1) * 100;
       const absPct = Math.abs(pctChange);
       const decimals = absPct >= 0.005 && absPct < 0.1 ? 2 : 1;
 
@@ -500,8 +501,8 @@ function updateTargetRowMeta(index) {
       const sign = pctChange > 0 ? "+" : "";
       const dateNote = pastDate ? ` vs ${formatDisplayDate(pastDate)}` : "";
       const dayText = is30d ? "30-day" : "7-day";
-      trendEl.title = `${dayText} change${dateNote}: ${sign}${pctChange.toFixed(2)}% (1 ${baseCurrency} was ${formatRateValue(pastCross)} ${targetCode}) · Click to switch to ${nextLabel}`;
-      trendEl.setAttribute("aria-label", `${dayText} rate change ${sign}${pctChange.toFixed(decimals)} percent. Switch to ${nextLabel}`);
+      trendEl.title = `${targetCode} value vs ${baseCurrency} (${dayText}${dateNote}): ${sign}${pctChange.toFixed(2)}% (1 ${baseCurrency} was ${formatRateValue(pastCross)} ${targetCode}) · Click to switch to ${nextLabel}`;
+      trendEl.setAttribute("aria-label", `${targetCode} ${dayText} value change ${sign}${pctChange.toFixed(decimals)} percent. Switch to ${nextLabel}`);
     } else {
       trendEl.classList.add("is-hidden");
     }

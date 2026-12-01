@@ -1,4 +1,4 @@
-**🌍 Currency converter + (v3.0.0)**
+**🌍 Currency converter + (v3.0.1)**
 ----------------------------------
 A lightweight and user-friendly Chrome extension for smart currency conversion. Powered by the Frankfurter v2 API (`api.frankfurter.dev`) with Open Exchange Rates (`open.er-api.com`) fallback, 4-hour local caching, and offline default rates, it converts between a base currency and 1–5 customizable target currencies simultaneously with inline math, 7d/30d rate trends, highlighted-text auto-detection, commission calculation, and synced preferences.
 
@@ -28,7 +28,6 @@ A lightweight and user-friendly Chrome extension for smart currency conversion. 
 -------------------
 <img width="496" height="546" alt="image" src="https://github.com/user-attachments/assets/f8797d6a-2f84-48c8-9ae3-9528ff2e2623" />
 
-
 **🛠️ Technologies Used:**
 -------------------------
 HTML, CSS (Custom Properties, Light/Dark themes), Vanilla JavaScript (ES Modules)
@@ -40,6 +39,9 @@ Frankfurter v2 API (`api.frankfurter.dev`) & Open Exchange Rates API (`open.er-a
 
 **📄 Changelog:**
 -----------------
+
+### v3.0.1
+- Fixed 7-day / 30-day trend percentage direction so each target row measures the target currency's value change against the base currency (e.g., `USD → ILS` shows `▼ -5.5%` when ILS weakens against USD), with clearer pair tooltips
 
 ### v3.0.0
 - **Dynamic Target Rows & Drag Reordering**: Added support for `1–5` customizable target currency rows with `+ Add currency`, per-row remove buttons, and drag-handle reordering
